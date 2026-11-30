@@ -117,6 +117,7 @@
 
   const bodyObserver = new MutationObserver(() => {
     init()
+    resetGripIfNew()
   })
 
   function startWatching() {
@@ -134,6 +135,48 @@
     document.addEventListener("DOMContentLoaded", startWatching)
   } else {
     startWatching()
+  }
+
+  // Steam's bottom-right resize grip (.window_resize_grip) is rendered inside
+  // the Downloads/Friends bar this script moves into the top bar. Steam sizes
+  // the native grip as the distance from the grip element to the window's
+  // bottom-right corner, so with the element up in the top bar the "grip"
+  // covers most of the right side of the window - including the minimise /
+  // maximise / close buttons, which then only show a resize cursor and can't
+  // be clicked. Cap it at Steam's own 24px corner size.
+  const GRIP_SIZE = 24
+  function capResizeGrip() {
+    const win = window.SteamClient && window.SteamClient.Window
+    if (!win || typeof win.SetResizeGrip !== "function" || win.SetResizeGrip.katCapped) return false
+    const original = win.SetResizeGrip.bind(win)
+    const capped = (width, height) =>
+      original(width ? Math.min(width, GRIP_SIZE) : 0, height ? Math.min(height, GRIP_SIZE) : 0)
+    capped.katCapped = true
+    try {
+      win.SetResizeGrip = capped
+    } catch (e) {
+      return false
+    }
+    if (win.SetResizeGrip !== capped) return false
+    // Steam already set the oversized grip before this ran; reset it now
+    if (document.querySelector(".window_resize_grip")) capped(GRIP_SIZE, GRIP_SIZE)
+    return true
+  }
+  if (!capResizeGrip()) {
+    const gripTimer = setInterval(() => capResizeGrip() && clearInterval(gripTimer), 500)
+    setTimeout(() => clearInterval(gripTimer), 30000)
+  }
+  // Fallback if Steam's API object can't be patched: whenever Steam mounts a
+  // new grip (e.g. after un-maximising), set the corner size again once its
+  // own measurement has run.
+  let lastGrip = null
+  function resetGripIfNew() {
+    const grip = document.querySelector(".window_resize_grip")
+    if (grip === lastGrip) return
+    lastGrip = grip
+    const win = window.SteamClient && window.SteamClient.Window
+    if (!grip || !win || typeof win.SetResizeGrip !== "function" || win.SetResizeGrip.katCapped) return
+    for (const delay of [100, 500, 1500]) setTimeout(() => grip.isConnected && win.SetResizeGrip(GRIP_SIZE, GRIP_SIZE), delay)
   }
 
   window.addEventListener("load", init)
