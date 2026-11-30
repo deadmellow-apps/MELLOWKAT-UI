@@ -9,6 +9,7 @@
 > - Settings section headers no longer sometimes show raw "DRIVER = 1" text.
 > - Avatar Decoration option no longer breaks other scripts in the main window.
 > - Menu Style now applies to the store menu window; SVG fix patch now actually loads.
+> - Window buttons (minimize / maximize / close) are clickable again when Steam isn't maximized. Moving the bottom buttons to the top bar also moved Steam's hidden bottom-right resize grip, which then covered the right side of the window.
 >
 > **Changes**
 > - Store / Community / Market pages now use Steam's default styling (theme styles kept in `Webkit/` if I decide to improve them later).
@@ -21,7 +22,7 @@
 >
 > **Credits for code touched in this update**
 > - Base theme: [KAT-UI](https://github.com/Beto1807/KAT-UI) by Beto1807, based on [NEVKO-UI](https://github.com/dotFelixan/NEVKO-UI) by dotFelixan.
-> - Top-bar Compact Buttons (CSS & JS): from "Simply Dark" / CompactHeader by [ShadowMonster99 (shdwmtr)](https://github.com/shdwmtr).
+> - Top-bar Compact Buttons (CSS & JS): from "Simply Dark" / CompactHeader by [ShadowMonster99 (shdwmtr)](https://github.com/shdwmtr); the resize-grip fix was added in this update and is not part of Simply Dark.
 > - Account Menu extra buttons (JS): by [motionarium](https://github.com/motionarium).
 > - Icons, including the new Size on Disk hard-drive icon: [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft (MIT License, see `Icons/Fluent/_font/LICENSE-3rdParty.md`).
 > - Full credits for the original theme are in the Credits section below.
