@@ -10,10 +10,13 @@
 > - Avatar Decoration option no longer breaks other scripts in the main window.
 > - Menu Style now applies to the store menu window; SVG fix patch now actually loads.
 > - Window buttons (minimize / maximize / close) are clickable again when Steam isn't maximized. Moving the bottom buttons to the top bar also moved Steam's hidden bottom-right resize grip, which then covered the right side of the window.
+> - Game page: the cloud sync icon in the info panel no longer scrolls sideways on some games.
+> - Game page: favorited games now show a red heart (the favorite color was never applied before).
 >
 > **Changes**
 > - Store / Community / Market pages now use Steam's default styling (theme styles kept in `Webkit/` if I decide to improve them later).
 > - Top bar: with "Move Bottom Buttons to Top Bar" on, Downloads / Add Game / Friends now sit in the center of the top bar instead of next to the notification bell.
+> - Game page: the info (i) button turns solid in your accent color while game details are open, so it's clear that clicking it closes them.
 >
 > **Cleanup & privacy**
 > - Removed debug/click-logging code and unused dev files.
