@@ -615,6 +615,21 @@
 ._3qDWQGB0rtwM3qpXTb11Q- .zvLq1GUCH3yLuqv_TXBJ1:has(.SVGIcon_Information)>svg {
     display: none;
 }
+/* info open (Steam adds MenuActive while game details are shown): solid
+   accent button so it's clear the details panel is open and this closes it */
+/* MenuActive is only ever set on the game-info toggle, so no icon check is
+   needed (Steam no longer uses .SVGIcon_Information there). */
+._3qDWQGB0rtwM3qpXTb11Q-.fyJia4DC2A-H5pIR9DD87 {
+    background-color: var(--accent, #1a9fff) !important;
+}
+._3qDWQGB0rtwM3qpXTb11Q-.fyJia4DC2A-H5pIR9DD87 .zvLq1GUCH3yLuqv_TXBJ1,
+._3qDWQGB0rtwM3qpXTb11Q-.fyJia4DC2A-H5pIR9DD87 .zvLq1GUCH3yLuqv_TXBJ1::before {
+    color: #fff !important;
+}
+._3qDWQGB0rtwM3qpXTb11Q-.fyJia4DC2A-H5pIR9DD87 svg,
+._3qDWQGB0rtwM3qpXTb11Q-.fyJia4DC2A-H5pIR9DD87 svg * {
+    fill: #fff !important;
+}
 
 
 /* heart, playbar, gamepage, library */
@@ -630,15 +645,16 @@
     display: none;
 }
 
-/* heart active, playbar, gamepage, library */
+/* heart active (favorited), playbar, gamepage, library: red heart; hover
+   shows the broken heart to signal "unfavorite" */
 ._3qDWQGB0rtwM3qpXTb11Q-._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl::before {
     content: "\f47e" !important;
     font-size: 22px;
-    color: rgb(var(--st-accent-1));
+    color: rgb(var(--st-red, 232, 86, 86));
 }
 ._3qDWQGB0rtwM3qpXTb11Q-._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl:hover::before {
     content: "\ef25" !important;
-    color: rgb(var(--st-red));
+    color: rgb(var(--st-red, 232, 86, 86));
 }
 
 
