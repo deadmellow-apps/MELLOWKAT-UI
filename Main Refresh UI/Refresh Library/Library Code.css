@@ -711,6 +711,12 @@ div.NarrowRightPanel ._34lrt5-Fc3usZU6trA1P0- {
 ._3bkqc-SsCg0b3FTEuewlK8._1UXbBdCvbg9tyZhc4owO4W > svg {
   margin-top: 1px !important;
 }
+/* Steam clips the cloud status box only vertically (overflow-y: hidden),
+   which turns overflow-x into "auto": once the theme narrows the box, a
+   slightly wider sync icon makes it scroll sideways. Clip both ways. */
+._2cRYms-zZc4misk9tj3bt8 {
+    overflow: hidden !important;
+}
 
 ._1nxYsdQLxAV_i8JIm-f64w._2sKVnd_AUg44QSdoAp8Lne._1kiZKVbDe-9Ikootk57kpA._3pS8kMrtScuY1Qf-W8tmRV.Panel {
     margin-top: 0.5px !important;
