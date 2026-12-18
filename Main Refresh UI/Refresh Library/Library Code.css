@@ -325,6 +325,11 @@ div.ReactVirtualized__Grid__innerScrollContainer > div.Panel {
   background: unset;
   box-shadow: inset 1px 1px 4px #000a;
 }
+/* Steam underlines the search box but not the filter button beside it, which
+   makes the button look a pixel taller */
+._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogTextInputBase {
+  border-bottom-color: transparent;
+}
 ._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogTextInputBase:hover {
   background: unset;
   box-shadow: inset 1px 2px 4px 1px #0f0f0fa6;

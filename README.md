@@ -18,6 +18,7 @@
 > - Library: the "recent" and "ready to play" filter icons light up in your accent color again when they're on.
 > - Icons: several icons (dynamic collections, friends, news, scroll to top, favorite hover) used colors that were never defined; they now have proper colors.
 > - Achievement progress bars get their rounded corners and accent color back.
+> - Library: removed a stray line under the search box that made the filter button look slightly taller.
 > - "Library Side: Right Side" moves the game list to the right again.
 > - Menu Style: fixed a typo that skipped some context menus.
 >
