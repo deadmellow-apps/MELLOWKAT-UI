@@ -7,6 +7,7 @@
 
   let currentTitleBar = null
   let currentBottomBar = null
+  let currentRow = null
   let titleBarObserver = null
   let bottomBarObserver = null
   let resizeObserver = null
@@ -34,6 +35,60 @@
     return left === Infinity ? box.left : left
   }
 
+  const ROW_SELECTOR = "._3vCzSrrXZzZjVJFZNg9SGu" // Downloads / Add Game / Friends row
+  const TAB_SELECTOR = "._7AlhCx3XGzBeIrQaCneUD" // Library / Store / Community tabs
+
+  // Only write a style when it actually changes. Writing the same value still
+  // fires the bottom bar's style observer, which re-ran applyPosition every
+  // animation frame forever.
+  function setImportant(el, prop, value) {
+    if (el.style.getPropertyValue(prop) !== value || el.style.getPropertyPriority(prop) !== "important") {
+      el.style.setProperty(prop, value, "important")
+    }
+  }
+
+  function tabsRightEdge() {
+    let right = 0
+    for (const tab of document.querySelectorAll(TAB_SELECTOR)) {
+      const rect = tab.getBoundingClientRect()
+      if (rect.width >= 1 && rect.height >= 1) right = Math.max(right, rect.right)
+    }
+    return right
+  }
+
+  // Keep the button row centred in the window, but always inside the free
+  // space between the nav tabs and the title bar controls. If it doesn't fit,
+  // collapse Downloads to its icon ("kat-topbar-narrow"); if it still doesn't
+  // fit, hide the row ("kat-topbar-hidden") rather than overlap the tabs.
+  function layoutRow() {
+    const row = currentBottomBar.querySelector(ROW_SELECTOR)
+    if (!row) return
+
+    const root = document.documentElement
+    const left = tabsRightEdge() + GAP * 2
+    const right = leftmostVisibleEdge(currentTitleBar) - GAP * 2
+    const available = right - left
+
+    // Measure the row at its natural position and full width
+    root.classList.remove("kat-topbar-narrow", "kat-topbar-hidden")
+    row.style.translate = "0px 0px"
+    let rect = row.getBoundingClientRect()
+
+    if (rect.width > available) {
+      root.classList.add("kat-topbar-narrow")
+      rect = row.getBoundingClientRect()
+    }
+    if (rect.width > available) {
+      root.classList.add("kat-topbar-hidden")
+      return
+    }
+
+    const half = rect.width / 2
+    const desiredCentre = Math.min(Math.max(window.innerWidth / 2, left + half), right - half)
+    const dx = Math.round(desiredCentre - (rect.left + half))
+    row.style.translate = `${dx}px 0px`
+  }
+
   function applyPosition() {
     if (!currentTitleBar || !currentBottomBar) return
 
@@ -43,12 +98,14 @@
     const maxRight = Math.max(0, parentBox.width - currentBottomBar.offsetWidth)
     const right = Math.min(maxRight, Math.max(0, Math.round(parentBox.right - leftmostVisibleEdge(currentTitleBar) + GAP)))
 
-    currentBottomBar.style.setProperty("position", "absolute", "important")
-    currentBottomBar.style.setProperty("left", "auto", "important")
+    setImportant(currentBottomBar, "position", "absolute")
+    setImportant(currentBottomBar, "left", "auto")
     // Position is measured, so the per-option margin compensations
     // (Main Window Buttons/*.css, Top Bar Reverse.css) must not stack on top.
-    currentBottomBar.style.setProperty("margin-right", "0", "important")
-    currentBottomBar.style.setProperty("right", `${right}px`, "important")
+    setImportant(currentBottomBar, "margin-right", "0")
+    setImportant(currentBottomBar, "right", `${right}px`)
+
+    layoutRow()
   }
 
   function cleanup() {
@@ -94,6 +151,8 @@
       requestAnimationFrame(applyPosition)
     })
     resizeObserver.observe(currentTitleBar)
+    // The row changes width with the Downloads text
+    if (currentRow) resizeObserver.observe(currentRow)
   }
 
   function init() {
@@ -102,10 +161,12 @@
 
     if (!titleBar || !bottomBar) return false
 
-    const elementsChanged = titleBar !== currentTitleBar || bottomBar !== currentBottomBar
+    const row = bottomBar.querySelector(ROW_SELECTOR)
+    const elementsChanged = titleBar !== currentTitleBar || bottomBar !== currentBottomBar || row !== currentRow
 
     currentTitleBar = titleBar
     currentBottomBar = bottomBar
+    currentRow = row
 
     if (elementsChanged) {
       setupObservers()
@@ -115,9 +176,19 @@
     return true
   }
 
+  // Fires for every DOM change in the window (scrolling the library, hovering
+  // a game...), so run at most once per frame and only redo the layout when
+  // Steam has replaced the bars. Their own observers cover everything else.
+  let bodyCheckPending = false
   const bodyObserver = new MutationObserver(() => {
-    init()
-    resetGripIfNew()
+    if (bodyCheckPending) return
+    bodyCheckPending = true
+    requestAnimationFrame(() => {
+      bodyCheckPending = false
+      const ready = [currentTitleBar, currentBottomBar, currentRow].every((el) => el && el.isConnected)
+      if (!ready) init()
+      resetGripIfNew()
+    })
   })
 
   function startWatching() {

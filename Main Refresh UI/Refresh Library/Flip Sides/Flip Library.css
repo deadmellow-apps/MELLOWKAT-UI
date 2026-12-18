@@ -5,7 +5,9 @@
     padding-left: 8px !important;
     padding-right: 0px !important;
 }
-._3xRRJfD2xy95i9NhJxLTp0 {
+/* The row holding the game list and the page beside it (Steam dropped the
+   class this used to target) */
+:has(> ._9sPoVBFyE_vE87mnZJ5aB) {
     flex-direction: row-reverse;
 }
 ._1ZS_xta5HMXzR8JgxDH6n7 {

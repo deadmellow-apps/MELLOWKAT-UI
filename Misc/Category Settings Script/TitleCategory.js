@@ -121,6 +121,11 @@ const CONFIG = {
 
   // Наблюдатель за изменениями DOM
   function setupObserver() {
+    // The script can be injected before <body> exists
+    if (!document.body) {
+      document.addEventListener("DOMContentLoaded", setupObserver, { once: true })
+      return
+    }
     const observer = new MutationObserver((mutations) => {
       if (mutations.some((m) => m.addedNodes.length > 0)) {
         clearTimeout(debounceTimer)

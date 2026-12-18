@@ -36,11 +36,35 @@
     position: fixed;
     width: 700px;
 }
+/* The container stays where Steam puts it while the script slides the
+   button row inside the free space, so it must be invisible and
+   click-through or it covers the nav tabs as an empty box. */
+._1_yS5UP7el0aN4vntx3dx {
+    background: transparent !important;
+    box-shadow: none !important;
+    pointer-events: none;
+}
+._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu {
+    pointer-events: auto;
+}
 ._1_yS5UP7el0aN4vntx3dx {
     padding: 0 !important;
     position: absolute !important;
     --steam-control-width: 242px !important;
     top: 12px;
+}
+
+/* Narrow windows (classes set by Compact Buttons.js when the row would
+   overlap the nav tabs): first collapse Downloads to its icon, then hide
+   the row entirely. Downloads/Friends stay reachable from Steam's menus. */
+.kat-topbar-narrow ._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1sCy-pm412Smb0wJx0W-4,
+.kat-topbar-narrow ._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._3wJnTtcTLEp0R7eQj_mK8Y,
+.kat-topbar-narrow ._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2_FomluqqgQ2Hx8ON3AVep {
+    display: none !important;
+}
+.kat-topbar-hidden ._3vCzSrrXZzZjVJFZNg9SGu {
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
 /*Change Text Style in Downloads*/

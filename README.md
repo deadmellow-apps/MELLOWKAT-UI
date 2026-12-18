@@ -1,4 +1,4 @@
-> **MELLOWKAT-UI patch notes (Nov 2026)**: fork of KAT-UI v0.0.2, updated for the latest Steam client. AI assisted with this update, in addition to the borrowed code of the credited authors below. I don't like AI either, but the notification bell was driving me nuts.
+> **MELLOWKAT-UI patch notes (Nov-Dec 2026)**: fork of KAT-UI v0.0.2, updated for the latest Steam client. AI assisted with this update, in addition to the borrowed code of the credited authors below. I don't like AI either, but the notification bell was driving me nuts.
 >
 > **Fixes**
 > - Notification bell: now uses Steam's native animated bell with theme colors.
@@ -12,6 +12,14 @@
 > - Window buttons (minimize / maximize / close) are clickable again when Steam isn't maximized. Moving the bottom buttons to the top bar also moved Steam's hidden bottom-right resize grip, which then covered the right side of the window.
 > - Game page: the cloud sync icon in the info panel no longer scrolls sideways on some games.
 > - Game page: favorited games now show a red heart (the favorite color was never applied before).
+> - Game page: the "Featured" label no longer overlaps the large news card below it.
+> - Top bar: in narrow windows the moved Downloads / Add Game / Friends buttons no longer cover the Library / Store / Community tabs. Downloads shrinks to its icon first, then the buttons hide if there still isn't room.
+> - Top bar: the moved buttons stay centered when the Downloads text changes length, and the script does far less work in the background.
+> - Library: the "recent" and "ready to play" filter icons light up in your accent color again when they're on.
+> - Icons: several icons (dynamic collections, friends, news, scroll to top, favorite hover) used colors that were never defined; they now have proper colors.
+> - Achievement progress bars get their rounded corners and accent color back.
+> - "Library Side: Right Side" moves the game list to the right again.
+> - Menu Style: fixed a typo that skipped some context menus.
 >
 > **Changes**
 > - Store / Community / Market pages now use Steam's default styling (theme styles kept in `Webkit/` if I decide to improve them later).
